@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>技術教育研究会とは｜技術教育研究会 第60回全国大会（幕張大会）</title>
+<meta name="description" content="技術教育研究会は、技術教育の理論と実際を研究する研究会です。初めて全国大会に参加する方に向けて、私たちの考え方をご紹介します。">
+<style>
+  /* ===== 基本設定（index.html と共通） ===== */
+  :root {
+    /* アクセントは深い青の1色のみ */
+    --accent: #1747a6;
+    --accent-dark: #0f3276;
+    --accent-soft: #eef3fb;
+    --accent-line: #d6e1f3;
+    /* 地色・文字色 */
+    --bg: #ffffff;
+    --bg-alt: #f6f8fb;
+    --ink: #1b2330;
+    --muted: #5b6472;
+    --line: #e6eaf0;
+    --radius-l: 24px;
+    --radius-m: 16px;
+    --shadow: 0 1px 2px rgba(16, 32, 64, 0.04), 0 8px 24px rgba(16, 32, 64, 0.05);
+    --maxw: 1080px;
+    --readw: 760px; /* 読み物の本文幅 */
+    --sans: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", "Yu Gothic", "Meiryo", system-ui, sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0;
+    font-family: var(--sans);
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.9;
+    font-size: 16px;
+    letter-spacing: 0.02em;
+    -webkit-text-size-adjust: 100%;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); }
+  a:focus-visible, .btn-outline:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  .container { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 20px; }
+  .read { max-width: calc(var(--readw) + 40px); }
+  [id] { scroll-margin-top: 96px; }
+
+  /* ===== 準備中の注意書き ===== */
+  .notice {
+    background: var(--bg-alt);
+    border-bottom: 1px solid var(--line);
+    color: #475063;
+    font-size: 13px;
+    text-align: center;
+    padding: 8px 16px;
+  }
+  .notice::before {
+    content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--accent); margin-right: 10px; vertical-align: middle; transform: translateY(-1px);
+  }
+
+  /* ===== ヘッダー ===== */
+  .site-header {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(255, 255, 255, 0.88);
+    -webkit-backdrop-filter: saturate(180%) blur(12px);
+    backdrop-filter: saturate(180%) blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .site-header .container {
+    display: flex; flex-wrap: wrap; align-items: center;
+    gap: 0 12px; min-height: 68px;
+  }
+  .site-title {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-weight: 700; font-size: 15px; letter-spacing: 0.06em;
+    color: var(--ink); text-decoration: none; white-space: nowrap;
+  }
+  .site-title::before {
+    content: ""; width: 10px; height: 10px; border-radius: 3px; background: var(--accent);
+  }
+
+  /* ===== ページ切り替えナビ（大会トップ／第60回記念特集／技術教育研究会とは）※index.html・60th.html と共通 ===== */
+  .page-nav { margin-right: auto; padding-left: 14px; border-left: 1px solid var(--line); }
+  .page-nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 2px; }
+  .page-nav a {
+    display: block; padding: 6px 12px; border-radius: 999px;
+    font-size: 13px; font-weight: 600; letter-spacing: 0.06em; white-space: nowrap;
+    color: var(--muted); text-decoration: none;
+    transition: color 0.2s ease, background 0.2s ease;
+  }
+  .page-nav a:hover, .page-nav a:focus-visible { color: var(--accent); }
+  /* 現在地：淡い青の地＋青文字 */
+  .page-nav a[aria-current="page"] { color: var(--accent); background: var(--accent-soft); }
+
+  /* ===== セクション共通（index.html の流儀） ===== */
+  .section { padding: 128px 0; }
+  .section.alt { background: var(--bg-alt); }
+  .section-head { margin-bottom: 48px; text-align: left; }
+  .section-head .en {
+    display: block; font-size: 12px; font-weight: 700; letter-spacing: 0.3em; color: var(--accent);
+  }
+  .section-head h2 {
+    margin: 6px 0 0; font-weight: 700;
+    font-size: clamp(24px, 3vw, 30px); line-height: 1.4; letter-spacing: 0.08em;
+    color: var(--ink);
+  }
+  .orn {
+    display: block; width: 36px; height: 2px; margin: 18px 0 0;
+    background: var(--accent); border-radius: 2px;
+  }
+  .text { font-size: 17px; line-height: 2.05; color: #333c4a; margin: 0; }
+
+  /* ===== 1. 導入（大きな一文） ===== */
+  .intro { padding: 136px 0 112px; }
+  .intro .page-label {
+    display: inline-flex; align-items: center; gap: 12px;
+    font-size: 12px; font-weight: 700; letter-spacing: 0.24em; color: var(--accent);
+    margin: 0 0 14px;
+  }
+  .intro .page-label::before {
+    content: ""; display: inline-block; width: 28px; height: 1px; background: var(--accent);
+  }
+  .intro h1 {
+    margin: 0; font-size: 15px; font-weight: 600; letter-spacing: 0.16em; color: var(--muted);
+  }
+  .statement {
+    margin: 48px 0 0; font-weight: 700;
+    font-size: clamp(27px, 4.4vw, 50px); line-height: 1.6; letter-spacing: 0.06em;
+    color: var(--ink);
+  }
+  .statement .ph { display: inline-block; } /* 文節の途中で折り返さない */
+  .statement .mark {
+    font-size: 0.32em; font-weight: 600; vertical-align: super; letter-spacing: 0;
+    margin-left: 4px; text-decoration: none; color: var(--accent);
+  }
+  .intro .orn { margin-top: 48px; }
+  .intro .text { margin-top: 40px; max-width: 36em; }
+  /* 大きな一文の注記（導入の末尾） */
+  .intro-note {
+    margin: 56px 0 0; padding-top: 20px; border-top: 1px solid var(--line);
+    max-width: 44em; font-size: 13px; line-height: 1.9; color: var(--muted);
+  }
+
+  /* ===== 2. 大切にしていること ===== */
+  .values { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+  .values li {
+    display: grid; grid-template-columns: 112px 1fr; gap: 0 24px;
+    padding: 44px 0; border-bottom: 1px solid var(--line);
+  }
+  .values .num {
+    font-size: 44px; font-weight: 800; line-height: 1; letter-spacing: -0.01em;
+    color: transparent; -webkit-text-stroke: 1.2px var(--accent);
+    font-feature-settings: "tnum";
+  }
+  @supports not (-webkit-text-stroke: 1px black) { .values .num { color: var(--accent-line); } }
+  .values .v-en {
+    display: block; font-size: 11px; font-weight: 700; letter-spacing: 0.28em; color: var(--accent);
+  }
+  .values h3 {
+    margin: 6px 0 14px; font-size: clamp(19px, 2.2vw, 22px); font-weight: 700;
+    line-height: 1.6; letter-spacing: 0.06em;
+  }
+  .values p { margin: 0; color: #333c4a; }
+
+  /* 3本の柱の直後：規約第2条の引用（1回だけ） */
+  .purpose-wrap { margin-top: 64px; }
+  .purpose-intro { margin: 0 0 20px; font-weight: 700; letter-spacing: 0.06em; color: var(--ink); }
+  .purpose {
+    margin: 0; padding: 40px 44px;
+    background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--accent);
+    border-radius: var(--radius-m); box-shadow: var(--shadow);
+  }
+  .purpose blockquote { margin: 0; }
+  .purpose blockquote p {
+    margin: 0; font-size: clamp(17px, 2vw, 20px); font-weight: 600; line-height: 2; letter-spacing: 0.04em;
+  }
+  .purpose figcaption { margin-top: 18px; font-size: 13px; color: var(--muted); letter-spacing: 0.06em; }
+
+  /* ===== 3. 主な活動 ===== */
+  .activities { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; }
+  .activities div { padding: 26px 0; border-top: 1px solid var(--line); }
+  .activities dt { font-weight: 700; font-size: 17px; letter-spacing: 0.06em; }
+  .activities dd { margin: 6px 0 0; color: #333c4a; }
+
+  /* ===== 4. 初めて参加する方へ ===== */
+  .firsttime { list-style: none; margin: 0; padding: 0; }
+  .firsttime li {
+    position: relative; padding: 22px 0 22px 30px; border-top: 1px solid var(--line);
+    font-size: 16.5px; color: #333c4a;
+  }
+  .firsttime li:last-child { border-bottom: 1px solid var(--line); }
+  .firsttime li::before {
+    content: ""; position: absolute; left: 4px; top: 36px;
+    width: 8px; height: 8px; border-radius: 50%; background: var(--accent);
+  }
+  /* 締めのリンク3つ */
+  .links { list-style: none; margin: 44px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn-outline {
+    display: inline-block; padding: 12px 26px; border-radius: 999px;
+    border: 1px solid var(--accent); color: var(--accent); background: #fff;
+    font-weight: 700; letter-spacing: 0.04em; text-decoration: none;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+  .btn-outline:hover { background: var(--accent); color: #fff; }
+  .btn-outline .url { font-size: 12px; font-weight: 500; letter-spacing: 0.02em; opacity: 0.8; margin-left: 6px; }
+
+  /* ===== フッター ===== */
+  .site-footer {
+    background: var(--bg-alt); color: var(--muted);
+    border-top: 1px solid var(--line); padding: 56px 0; font-size: 14px; text-align: center;
+  }
+  .site-footer .f-name {
+    font-size: 15px; font-weight: 700; letter-spacing: 0.06em; color: var(--ink); margin: 0 0 8px;
+  }
+  .site-footer p { margin: 0 0 6px; }
+  .site-footer .draft { font-size: 13px; margin-top: 18px; }
+  .footer-nav ul {
+    list-style: none; margin: 0 0 24px; padding: 0;
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 8px;
+  }
+  .footer-nav a {
+    display: block; padding: 6px 14px; border-radius: 999px;
+    font-size: 14px; font-weight: 600; color: var(--muted); text-decoration: none;
+  }
+  .footer-nav a:hover, .footer-nav a:focus-visible { color: var(--accent); }
+  .footer-nav a[aria-current="page"] { color: var(--accent); background: var(--accent-soft); }
+
+  /* ===== レスポンシブ ===== */
+  @media (max-width: 860px) {
+    .activities { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    body { font-size: 15px; }
+    [id] { scroll-margin-top: 130px; }
+    .site-header .container { gap: 0; padding-top: 10px; padding-bottom: 6px; min-height: 0; }
+    .page-nav { flex-basis: 100%; padding-left: 0; border-left: none; margin: 4px -8px 0; }
+    .page-nav a { font-size: 12px; padding: 5px 9px; }
+    .section { padding: 80px 0; }
+    .section-head { margin-bottom: 32px; }
+    .intro { padding: 80px 0 72px; }
+    .statement { margin-top: 32px; line-height: 1.55; }
+    .intro .orn { margin-top: 36px; }
+    .intro .text { margin-top: 28px; }
+    .intro-note { margin-top: 40px; }
+    .text { font-size: 16px; line-height: 2; }
+    .values li { grid-template-columns: 1fr; padding: 32px 0; }
+    .values .num { font-size: 34px; margin-bottom: 14px; }
+    .purpose-wrap { margin-top: 48px; }
+    .purpose { padding: 28px 22px; }
+    .firsttime li { font-size: 15.5px; padding-left: 24px; }
+    .firsttime li::before { left: 2px; top: 34px; }
+    .links { flex-direction: column; }
+    .btn-outline { display: block; text-align: center; padding: 14px 20px; }
+    .btn-outline .url { display: block; margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- 準備中の注意書き（公開前に必ず残す） -->
+<div class="notice" role="note">
+  このページは準備中のたたき台です。
+</div>
+
+<header class="site-header">
+  <div class="container">
+    <a class="site-title" href="index.html">技教研 第60回全国大会</a>
+    <nav class="page-nav" aria-label="サイト内のページ">
+      <ul>
+        <li><a href="index.html">大会トップ</a></li>
+        <li><a href="60th.html">第60回記念特集</a></li>
+        <li><a href="about.html" aria-current="page">技術教育研究会とは</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ===== 1. 導入：考え方の大きな一文＋リード＋注記 ===== -->
+  <section class="intro" aria-labelledby="page-title">
+    <div class="container read">
+      <p class="page-label">ABOUT US</p>
+      <h1 id="page-title">技術教育研究会とは</h1>
+      <p class="statement">
+        <span class="ph">つくることを通して、</span><span class="ph">子どもと青年が</span><span class="ph">社会の主人公になる。</span><a class="mark" href="#note-statement" aria-label="注記へ">※</a>
+      </p>
+      <span class="orn" aria-hidden="true"></span>
+      <p class="text">
+        技術教育研究会は、技術教育の理論と実際を研究する研究会です。学校の教員、大学の研究者、学生など、技術・職業教育に関わる人々が集い、日々の実践と研究を持ち寄って学び合っています。年に一度の全国大会では、実践の報告、講座、見学会などを通して、技術教育のこれからをともに考えます。
+      </p>
+      <p class="intro-note" id="note-statement">※ この一文は、第54回全国大会のテーマをもとにしています。なお、研究会のロゴには「すべての子ども・青年を持続的発展可能な社会の主人公に」という一文が掲げられています。</p>
+    </div>
+  </section>
+
+  <!-- ===== 2. 大切にしていること（3本の柱＋規約第2条の引用） ===== -->
+  <section class="section alt" aria-labelledby="h-values">
+    <div class="container read">
+      <div class="section-head">
+        <span class="en">OUR VALUES</span>
+        <h2 id="h-values">大切にしていること</h2>
+        <span class="orn" aria-hidden="true"></span>
+      </div>
+      <ol class="values">
+        <li>
+          <span class="num" aria-hidden="true">01</span>
+          <div>
+            <span class="v-en">THEORY AND PRACTICE</span>
+            <h3>理論と実際を、ともに</h3>
+            <p>規約に掲げる目的のとおり、教育現場の実践と研究とを行き来しながら、技術教育を考え続けています。</p>
+          </div>
+        </li>
+        <li>
+          <span class="num" aria-hidden="true">02</span>
+          <div>
+            <span class="v-en">LEARNING TOGETHER</span>
+            <h3>実践を持ち寄り、学び合う</h3>
+            <p>分科会や講座では、教員・研究者・学生が立場を越えて実践を持ち寄ります。うまくいったことも、悩んでいることも、学び合いの材料です。</p>
+          </div>
+        </li>
+        <li>
+          <span class="num" aria-hidden="true">03</span>
+          <div>
+            <span class="v-en">FOR EVERY CHILD</span>
+            <h3>すべての子ども・青年のために</h3>
+            <p>技術教育は、すべての子ども・青年が社会をつくる側に立つための学びだと考えます。</p>
+          </div>
+        </li>
+      </ol>
+
+      <!-- 規約第2条の全文引用（ページ内でここ1回だけ） -->
+      <div class="purpose-wrap">
+        <p class="purpose-intro">この考え方のもとになっている規約</p>
+        <figure class="purpose">
+          <blockquote>
+            <p>この会は、憲法、子どもの権利条約の精神に基づいて、国民的立場からひろく技術教育の理論と実際を研究することを目的とする。</p>
+          </blockquote>
+          <figcaption>技術教育研究会 規約第2条</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 3. 主な活動 ===== -->
+  <section class="section" aria-labelledby="h-activities">
+    <div class="container read">
+      <div class="section-head">
+        <span class="en">ACTIVITIES</span>
+        <h2 id="h-activities">主な活動</h2>
+        <span class="orn" aria-hidden="true"></span>
+      </div>
+      <dl class="activities">
+        <div><dt>全国大会</dt><dd>毎年夏に開催。</dd></div>
+        <div><dt>公開研究会</dt><dd>実践報告と交流を中心とする研究会。</dd></div>
+        <div><dt>冬期研究会</dt><dd>教育政策や技術教育の課題をテーマに議論。</dd></div>
+        <div><dt>会誌・会報</dt><dd>実践や研究の成果を共有する会誌と会報を発行。</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ===== 4. 初めて参加する方へ ===== -->
+  <section class="section alt" aria-labelledby="h-first">
+    <div class="container read">
+      <div class="section-head">
+        <span class="en">FOR FIRST-TIME PARTICIPANTS</span>
+        <h2 id="h-first">初めて参加する方へ</h2>
+        <span class="orn" aria-hidden="true"></span>
+      </div>
+      <ul class="firsttime">
+        <li>全国大会は、記念講演、実技・理論講座、分科会、地域の技術見学会などで構成される3日間です。</li>
+        <li>発表者だけでなく、聴講のみの参加も歓迎です。実践報告を聞くところから始める方が多くいます。</li>
+        <li>会員でない方も参加できます。大学の先生、小・中・高校の先生、学生など、どなたでも参加でき、立場を越えてフラットに議論できるのがこの大会の良いところです。</li>
+        <li>参加費は会員と非会員で異なります。会員になることをおすすめします。当日入会も可能です。</li>
+      </ul>
+      <ul class="links">
+        <li><a class="btn-outline" href="index.html">大会トップへ</a></li>
+        <li><a class="btn-outline" href="60th.html">第60回記念特集へ</a></li>
+        <li><a class="btn-outline" href="https://www.gikyouken.com/">技術教育研究会 公式サイト<span class="url">https://www.gikyouken.com/</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <nav class="footer-nav" aria-label="サイト内のページ（フッター）">
+      <ul>
+        <li><a href="index.html">大会トップ</a></li>
+        <li><a href="60th.html">第60回記念特集</a></li>
+        <li><a href="about.html" aria-current="page">技術教育研究会とは</a></li>
+      </ul>
+    </nav>
+    <p class="f-name">技術教育研究会 第60回全国大会（幕張大会）</p>
+    <p>主催：技術教育研究会</p>
+    <p class="draft">※ このページは準備中のたたき台です。</p>
+  </div>
+</footer>
+
+</body>
+</html>
