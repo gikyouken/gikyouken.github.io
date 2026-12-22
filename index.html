@@ -424,6 +424,28 @@
     font-size: 14px; color: var(--muted); font-weight: 700;
     letter-spacing: 0.12em; margin: 0 0 8px;
   }
+  /* 参加申込内の本文（申込方法・オンライン参加・発表の案内） */
+  .entry-item p.e-text { margin: 0; font-size: 15px; line-height: 1.85; color: #333c4a; }
+  .entry-item p.e-text + p.e-text { margin-top: 0.6em; }
+  /* 参加費等の一覧（金額はすべて仮） */
+  .fee-block { margin-bottom: 44px; }
+  .fee-title {
+    margin: 0 0 16px; font-size: 21px; font-weight: 700; letter-spacing: 0.04em; line-height: 1.5; color: var(--ink);
+  }
+  .fee-table {
+    width: 100%; border-collapse: separate; border-spacing: 0;
+    background: #fff; border: 1px solid var(--line); border-radius: var(--radius-m); overflow: hidden;
+    font-size: 15px; line-height: 1.7; font-feature-settings: "tnum";
+  }
+  .fee-table th, .fee-table td { padding: 12px 24px; text-align: left; vertical-align: top; border-top: 1px solid var(--line); }
+  .fee-table thead th {
+    border-top: none; font-size: 13px; font-weight: 700; letter-spacing: 0.12em; color: var(--muted); background: var(--bg-alt);
+  }
+  .fee-table tbody th { width: 42%; font-weight: 600; color: var(--ink); }
+  .fee-table .fee-group th {
+    background: var(--accent-soft); color: var(--accent-dark); font-weight: 700; letter-spacing: 0.08em;
+  }
+  .fee-note { margin: 14px 0 0; font-size: 14px; font-weight: 600; color: var(--accent-dark); }
   .entry-action { text-align: center; }
   .btn {
     display: inline-block; text-decoration: none; font-weight: 700; font-size: 16px; letter-spacing: 0.08em;
@@ -527,6 +549,8 @@
     .keyfacts li:first-child { border-top: none; }
     .feature { padding: 32px 24px; border-radius: var(--radius-m); }
     .entry-grid { grid-template-columns: 1fr; gap: 12px; }
+    .fee-table th, .fee-table td { padding: 10px 14px; }
+    .fee-table tbody th { width: 46%; }
     .tour-box { border-radius: var(--radius-m); }
     .tour-box .when { padding: 24px 20px; }
     .tour-box .body { padding: 24px 20px; }
@@ -653,7 +677,7 @@
     <ul class="container">
       <li><span class="k">DATE</span><span class="v">2027年8月9日（月）〜11日（水）</span></li>
       <li><span class="k">VENUE</span><span class="v">メイプルイン幕張</span></li>
-      <li><span class="k">FEE</span><span class="v">参加費 <small>準備中</small></span></li>
+      <li><span class="k">FEE</span><span class="v">参加費 会員 5,000円〜（仮）</span></li>
     </ul>
   </section>
 
@@ -806,6 +830,9 @@
             <li>8月9日（月）16:00〜17:30／18:00〜19:30 の2コマで開設します。</li>
             <li>理論講座5講座・実技講座3講座の、計8講座を開設する予定です（案）。</li>
             <li>各講座のテーマと講師は、決まり次第掲載します。</li>
+            <li>前半・後半から1講座ずつ、計2講座まで受講できます。</li>
+            <li>定員のある講座は、申込先着順です。</li>
+            <li>理論講座はオンライン配信を予定しています。</li>
           </ul>
         </article>
         <article class="session">
@@ -825,7 +852,7 @@
           <h3>問題別分科会</h3>
           <p class="s-text">近年の大会と同様に、次の6つの分科会を予定しています。</p>
           <ul class="groups">
-            <li><span class="g">C</span><span>技術史</span></li>
+            <li><span class="g">C</span><span>技術史と教育</span></li>
             <li><span class="g">D</span><span>諸外国の技術・職業教育</span></li>
             <li><span class="g">E</span><span>子ども・青年の発達と技術・職業教育</span></li>
             <li><span class="g">F</span><span>技術教育の授業づくり</span></li>
@@ -875,14 +902,53 @@
         <h2>参加申込</h2>
         <span class="orn" aria-hidden="true"></span>
       </div>
+      <!-- 参加費等：金額はすべて仮（第59回姫路大会の金額をもとにした仮置き）。正式決定後に差し替え、「（仮）」と注記を外す -->
+      <div class="fee-block">
+        <h3 class="fee-title">参加費等（仮）</h3>
+        <table class="fee-table">
+          <thead>
+            <tr><th scope="col">区分</th><th scope="col">金額（仮）</th></tr>
+          </thead>
+          <tbody>
+            <tr class="fee-group"><th scope="rowgroup" colspan="2">対面参加</th></tr>
+            <tr><th scope="row">会員</th><td>5,000円（1日のみ参加 3,000円）</td></tr>
+            <tr><th scope="row">会員外</th><td>6,000円（1日のみ参加 3,500円）</td></tr>
+            <tr><th scope="row">退職者</th><td>3,000円（1日のみ参加 2,000円）</td></tr>
+            <tr><th scope="row">学生会員</th><td>2,000円</td></tr>
+            <tr><th scope="row">学生（会員でない方）</th><td>2,500円</td></tr>
+          </tbody>
+          <tbody>
+            <tr class="fee-group"><th scope="rowgroup" colspan="2">オンライン参加</th></tr>
+            <tr><th scope="row">会員</th><td>3,000円</td></tr>
+            <tr><th scope="row">会員外</th><td>3,500円</td></tr>
+          </tbody>
+          <tbody>
+            <tr class="fee-group"><th scope="rowgroup" colspan="2">交流会・昼食・宿泊</th></tr>
+            <tr><th scope="row">交流会費</th><td>5,000円</td></tr>
+            <tr><th scope="row">昼食代</th><td>1,500円（2日目）</td></tr>
+            <tr><th scope="row">宿泊費</th><td>1泊 7,500円（夕食・朝食付き）</td></tr>
+          </tbody>
+        </table>
+        <p class="fee-note">※ 金額はすべて仮のものです。昨年度（第59回姫路大会）の金額をもとにしています。正式な金額は決まり次第お知らせします。</p>
+      </div>
+
       <div class="entry-grid">
         <div class="entry-item">
-          <p class="k">参加費</p>
-          <span class="tbd">準備中</span>
+          <p class="k">申込方法</p>
+          <p class="e-text">参加申込は、申込ページでのお申し込みと、参加費等のお振込みをもって完了します。</p>
+          <p class="e-text">お振込み後にキャンセルされた場合は、旅行会社の規定と同様に扱います。</p>
         </div>
         <div class="entry-item">
           <p class="k">申込期間</p>
-          <span class="tbd">準備中</span>
+          <p class="e-text">申込期間は2027年6月頃から7月頃を予定しています（仮）。</p>
+        </div>
+        <div class="entry-item">
+          <p class="k">オンライン参加について</p>
+          <p class="e-text">本大会は対面参加を中心に計画しています。回線等の状況により、オンラインでは十分な対応ができない場合があることをあらかじめご承知おきください。対面でお申し込みの方には、オンライン参加のご案内もお送りします。</p>
+        </div>
+        <div class="entry-item">
+          <p class="k">発表を希望される方へ</p>
+          <p class="e-text">分科会での発表を希望される方は、発表資料の提出方法などをこのページでご案内します（準備中）。発表資料の印刷は実行委員会では行いませんので、ご了承ください。</p>
         </div>
       </div>
       <div class="entry-action">
@@ -935,7 +1001,7 @@
         <div><dt>主催</dt><dd>技術教育研究会</dd></div>
         <div><dt>プログラム</dt><dd>日程案を掲載中（今後変更の可能性がございます）</dd></div>
         <div><dt>記念講演</dt><dd>座談会「技術教育における技能の教育的意義」（予定）</dd></div>
-        <div><dt>参加費</dt><dd>準備中</dd></div>
+        <div><dt>参加費</dt><dd>会員 5,000円〜（仮）</dd></div>
         <div><dt>申込期間</dt><dd>準備中</dd></div>
         <div><dt>地域の技術見学会</dt><dd>8月11日（水・祝）午後に予定（最大40名程度、見学先1か所は調整中、費用・申込方法は準備中）</dd></div>
       </dl>
