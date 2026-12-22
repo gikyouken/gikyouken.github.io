@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第60回記念特集｜技術教育研究会 第60回全国大会（幕張大会）</title>
+<meta name="description" content="技術教育研究会は、2027年8月9日（月）から11日（水・祝）までの3日間、千葉・幕張のメイプルイン幕張で第60回全国大会を開きます。">
+<style>
+  /* ===== 基本設定（index.html と共通） ===== */
+  :root {
+    /* アクセントは深い青の1色のみ */
+    --accent: #1747a6;
+    --accent-dark: #0f3276;
+    --accent-soft: #eef3fb;
+    --accent-line: #d6e1f3;
+    /* 地色・文字色 */
+    --bg: #ffffff;
+    --bg-alt: #f6f8fb;
+    --ink: #1b2330;
+    --muted: #5b6472;
+    --line: #e6eaf0;
+    --radius-l: 24px;
+    --radius-m: 16px;
+    --shadow: 0 1px 2px rgba(16, 32, 64, 0.04), 0 8px 24px rgba(16, 32, 64, 0.05);
+    --maxw: 1080px;
+    --readw: 760px; /* 読み物の本文幅 */
+    --sans: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", "Yu Gothic", "Meiryo", system-ui, sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0;
+    font-family: var(--sans);
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.9;
+    font-size: 16px;
+    letter-spacing: 0.02em;
+    -webkit-text-size-adjust: 100%;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); }
+  a:focus-visible, .btn-outline:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  img { max-width: 100%; height: auto; }
+  .container { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 20px; }
+  .read { max-width: calc(var(--readw) + 40px); }
+
+  /* ===== 準備中の注意書き ===== */
+  .notice {
+    background: var(--bg-alt);
+    border-bottom: 1px solid var(--line);
+    color: #475063;
+    font-size: 13px;
+    text-align: center;
+    padding: 8px 16px;
+  }
+  .notice::before {
+    content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--accent); margin-right: 10px; vertical-align: middle; transform: translateY(-1px);
+  }
+
+  /* ===== ヘッダー ===== */
+  .site-header {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(255, 255, 255, 0.88);
+    -webkit-backdrop-filter: saturate(180%) blur(12px);
+    backdrop-filter: saturate(180%) blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .site-header .container {
+    display: flex; flex-wrap: wrap; align-items: center;
+    gap: 0 12px; min-height: 68px;
+  }
+  .site-title {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-weight: 700; font-size: 15px; letter-spacing: 0.06em;
+    color: var(--ink); text-decoration: none; white-space: nowrap;
+  }
+  .site-title::before {
+    content: ""; width: 10px; height: 10px; border-radius: 3px; background: var(--accent);
+  }
+
+  /* ===== ページ切り替えナビ（大会トップ／第60回記念特集／技術教育研究会とは）※index.html・about.html と共通 ===== */
+  .page-nav { margin-right: auto; padding-left: 14px; border-left: 1px solid var(--line); }
+  .page-nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 2px; }
+  .page-nav a {
+    display: block; padding: 6px 12px; border-radius: 999px;
+    font-size: 13px; font-weight: 600; letter-spacing: 0.06em; white-space: nowrap;
+    color: var(--muted); text-decoration: none;
+    transition: color 0.2s ease, background 0.2s ease;
+  }
+  .page-nav a:hover, .page-nav a:focus-visible { color: var(--accent); }
+  /* 現在地：淡い青の地＋青文字 */
+  .page-nav a[aria-current="page"] { color: var(--accent); background: var(--accent-soft); }
+
+  /* ===== セクション共通（index.html の流儀） ===== */
+  .section { padding: 112px 0; }
+  .section.alt { background: var(--bg-alt); }
+  .section-head { margin-bottom: 48px; text-align: left; }
+  .section-head .en {
+    display: block; font-size: 12px; font-weight: 700; letter-spacing: 0.3em; color: var(--accent);
+  }
+  .section-head h2 {
+    margin: 6px 0 0; font-weight: 700;
+    font-size: clamp(24px, 3vw, 30px); line-height: 1.4; letter-spacing: 0.08em;
+    color: var(--ink);
+  }
+  .orn {
+    display: block; width: 36px; height: 2px; margin: 18px 0 0;
+    background: var(--accent); border-radius: 2px;
+  }
+  .text { font-size: 17px; line-height: 2.05; color: #333c4a; margin: 0; }
+  .tbd {
+    display: inline-block; font-size: 13px; font-weight: 600; color: var(--accent);
+    background: var(--accent-soft); border-radius: 999px; padding: 1px 14px;
+    line-height: 1.8; letter-spacing: 0.04em;
+  }
+
+  /* ===== 1. 導入（大きな「60」） ===== */
+  .intro { padding: 120px 0 112px; }
+  .intro .page-label {
+    display: inline-flex; align-items: center; gap: 12px;
+    font-size: 12px; font-weight: 700; letter-spacing: 0.24em; color: var(--accent);
+    margin: 0 0 14px;
+  }
+  .intro .page-label::before {
+    content: ""; display: inline-block; width: 28px; height: 1px; background: var(--accent);
+  }
+  /* 装飾の「60」。見出しで回数を読み上げるため、ここは読み上げ対象外 */
+  .big-numeral {
+    margin: 8px 0 0; display: flex; align-items: flex-end; gap: 20px;
+    line-height: 0.8; user-select: none;
+  }
+  .big-numeral .num {
+    display: block; font-size: clamp(120px, 20vw, 220px); font-weight: 800; letter-spacing: -0.03em;
+    color: var(--accent-line);
+  }
+  @supports (-webkit-text-stroke: 1px black) {
+    .big-numeral .num { color: transparent; -webkit-text-stroke: 2px var(--accent); }
+  }
+  .big-numeral .cap {
+    display: block; padding-bottom: 10px;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.36em; line-height: 1.6; color: var(--accent);
+  }
+  .intro h1 {
+    margin: 36px 0 0; font-weight: 700;
+    font-size: clamp(28px, 4vw, 44px); line-height: 1.4; letter-spacing: 0.08em; color: var(--ink);
+  }
+  .intro .orn { margin-top: 28px; }
+  .intro .text { margin-top: 32px; max-width: 38em; }
+
+  /* ===== 2. 60回という節目 ===== */
+  .sources {
+    margin: 24px 0 0; font-size: 13px; line-height: 1.9; color: var(--muted);
+  }
+  .sources a { word-break: break-all; }
+  .milestone-grid {
+    margin-top: 56px;
+    display: grid; grid-template-columns: 1.1fr 1fr; gap: 28px; align-items: start;
+  }
+  .photo { margin: 0; }
+  .photo img {
+    display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover;
+    border-radius: var(--radius-m); box-shadow: var(--shadow);
+  }
+  .photo figcaption { margin-top: 10px; font-size: 13px; color: var(--muted); letter-spacing: 0.04em; }
+  /* ごあいさつ枠：本文が届いたら .greeting-body の中身を差し替える */
+  .greeting {
+    position: relative; padding: 32px 32px 30px;
+    background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--accent);
+    border-radius: var(--radius-m); box-shadow: var(--shadow);
+  }
+  .greeting .g-en {
+    display: block; font-size: 11px; font-weight: 700; letter-spacing: 0.3em; color: var(--accent);
+  }
+  .greeting h3 {
+    margin: 6px 0 16px; font-size: 20px; font-weight: 700; letter-spacing: 0.06em;
+  }
+  .greeting-body p { margin: 0; color: #333c4a; }
+  .greeting-body .tbd { margin-bottom: 10px; }
+
+  /* ===== 3. 記念講演 ===== */
+  .feature {
+    position: relative; overflow: hidden;
+    margin: 0; padding: 48px 52px;
+    background: #fff; border: 1px solid var(--line); border-radius: var(--radius-l);
+    box-shadow: var(--shadow);
+  }
+  .feature::before {
+    content: ""; position: absolute; top: 0; left: 0; bottom: 0; width: 4px; background: var(--accent);
+  }
+  .feature::after {
+    content: ""; position: absolute; right: -80px; top: -80px; width: 260px; height: 260px; border-radius: 50%;
+    background: radial-gradient(circle, var(--accent-soft) 0%, transparent 70%); pointer-events: none;
+  }
+  .feature .f-kind {
+    position: relative; margin: 0; font-size: 15px; font-weight: 600; letter-spacing: 0.12em; color: var(--muted);
+  }
+  .feature h3 {
+    position: relative; margin: 10px 0 0; font-weight: 700;
+    font-size: clamp(22px, 3.2vw, 34px); line-height: 1.55; letter-spacing: 0.04em; color: var(--ink);
+  }
+  .feature .f-text { position: relative; margin: 20px 0 0; color: #333c4a; }
+  .feature .f-note { position: relative; margin: 16px 0 0; font-size: 14px; color: var(--muted); }
+  .feature .f-note .tbd { margin-right: 10px; }
+
+  /* ===== 4. 大会の歩み（年表） ===== */
+  .timeline { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); font-feature-settings: "tnum"; }
+  .timeline > li {
+    display: grid; grid-template-columns: 96px 88px 1fr; gap: 0 16px; align-items: baseline;
+    padding: 18px 12px; border-bottom: 1px solid var(--line);
+  }
+  .timeline .year { font-weight: 700; letter-spacing: 0.04em; }
+  .timeline .round { font-weight: 600; color: var(--muted); }
+  .timeline .what { color: #333c4a; }
+  .timeline .photo { grid-column: 3; margin-top: 14px; max-width: 420px; }
+  .timeline li.current { background: var(--accent-soft); }
+  .timeline li.current .year,
+  .timeline li.current .round,
+  .timeline li.current .what { color: var(--accent-dark); font-weight: 700; }
+  .timeline .now {
+    display: inline-block; margin-left: 10px; padding: 0 10px; border-radius: 999px;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.12em; line-height: 1.9;
+    background: var(--accent); color: #fff; vertical-align: 1px;
+  }
+
+  /* ===== 5. 会の刊行物 ===== */
+  .books { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .book {
+    padding: 32px 32px 28px; background: #fff;
+    border: 1px solid var(--line); border-radius: var(--radius-m); box-shadow: var(--shadow);
+  }
+  .book h3 { margin: 0; font-size: 19px; font-weight: 700; line-height: 1.6; letter-spacing: 0.04em; }
+  .book .meta { margin: 6px 0 14px; font-size: 14px; color: var(--muted); }
+  .book p { margin: 0; color: #333c4a; }
+  .book .desc { margin: 0; }
+
+  /* ===== 7. 参加のご案内 ===== */
+  .links { list-style: none; margin: 32px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn-outline {
+    display: inline-block; padding: 12px 26px; border-radius: 999px;
+    border: 1px solid var(--accent); color: var(--accent); background: #fff;
+    font-weight: 700; letter-spacing: 0.04em; text-decoration: none;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+  .btn-outline:hover { background: var(--accent); color: #fff; }
+
+  /* ===== 8. 最終更新 ===== */
+  .updated { padding: 0 0 72px; }
+  .updated p {
+    margin: 0; padding-top: 20px; border-top: 1px solid var(--line);
+    font-size: 13px; color: var(--muted); text-align: right;
+  }
+
+  /* ===== フッター ===== */
+  .site-footer {
+    background: var(--bg-alt); color: var(--muted);
+    border-top: 1px solid var(--line); padding: 56px 0; font-size: 14px; text-align: center;
+  }
+  .site-footer .f-name {
+    font-size: 15px; font-weight: 700; letter-spacing: 0.06em; color: var(--ink); margin: 0 0 8px;
+  }
+  .site-footer p { margin: 0 0 6px; }
+  .site-footer .draft { font-size: 13px; margin-top: 18px; }
+  .footer-nav ul {
+    list-style: none; margin: 0 0 24px; padding: 0;
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 8px;
+  }
+  .footer-nav a {
+    display: block; padding: 6px 14px; border-radius: 999px;
+    font-size: 14px; font-weight: 600; color: var(--muted); text-decoration: none;
+  }
+  .footer-nav a:hover, .footer-nav a:focus-visible { color: var(--accent); }
+  .footer-nav a[aria-current="page"] { color: var(--accent); background: var(--accent-soft); }
+
+  /* ===== レスポンシブ ===== */
+  @media (max-width: 860px) {
+    .milestone-grid { grid-template-columns: 1fr; }
+    .books { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    body { font-size: 15px; }
+    .site-header .container { gap: 0; padding-top: 10px; padding-bottom: 6px; min-height: 0; }
+    .page-nav { flex-basis: 100%; padding-left: 0; border-left: none; margin: 4px -8px 0; }
+    .page-nav a { font-size: 12px; padding: 5px 9px; }
+    .section { padding: 72px 0; }
+    .section-head { margin-bottom: 32px; }
+    .intro { padding: 72px 0 72px; }
+    .big-numeral { gap: 12px; }
+    .big-numeral .num { font-size: 112px; }
+    .intro h1 { margin-top: 28px; }
+    .text { font-size: 16px; line-height: 2; }
+    .milestone-grid { margin-top: 40px; }
+    .greeting { padding: 26px 22px; }
+    .feature { padding: 32px 24px; border-radius: var(--radius-m); }
+    .timeline > li { grid-template-columns: 72px 1fr; padding: 14px 8px; }
+    .timeline .round { grid-column: 2; }
+    .timeline .what { grid-column: 2; }
+    .timeline .photo { grid-column: 1 / -1; max-width: none; }
+    .timeline li.no-round .what { grid-row: 1; }
+    .book { padding: 26px 22px; }
+    .links { flex-direction: column; }
+    .btn-outline { display: block; text-align: center; padding: 14px 20px; }
+    .updated { padding-bottom: 56px; }
+    .updated p { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<!-- 準備中の注意書き（公開前に必ず残す） -->
+<div class="notice" role="note">
+  このページは準備中のたたき台です。未定の項目は決まり次第更新します。
+</div>
+
+<header class="site-header">
+  <div class="container">
+    <a class="site-title" href="index.html">技教研 第60回全国大会</a>
+    <nav class="page-nav" aria-label="サイト内のページ">
+      <ul>
+        <li><a href="index.html">大会トップ</a></li>
+        <li><a href="60th.html" aria-current="page">第60回記念特集</a></li>
+        <li><a href="about.html">技術教育研究会とは</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ===== 1. 導入：大きな「60」＋リード文 ===== -->
+  <section class="intro" aria-labelledby="page-title">
+    <div class="container read">
+      <p class="page-label">THE 60TH NATIONAL CONVENTION</p>
+      <p class="big-numeral" aria-hidden="true">
+        <span class="num">60</span>
+        <span class="cap">SPECIAL FEATURE</span>
+      </p>
+      <h1 id="page-title">第60回記念特集</h1>
+      <span class="orn" aria-hidden="true"></span>
+      <!-- リード文（紹介文として転用可） -->
+      <p class="text">技術教育研究会は、2027年8月9日（月）から11日（水・祝）までの3日間、千葉・幕張のメイプルイン幕張で第60回全国大会を開きます。1960年に発足した研究会の、1968年から続く全国大会の60回目です。</p>
+    </div>
+  </section>
+
+  <!-- ===== 2. 60回という節目 ===== -->
+  <section class="section alt" aria-labelledby="h-milestone">
+    <div class="container read">
+      <div class="section-head">
+        <span class="en">MILESTONE</span>
+        <h2 id="h-milestone">60回という節目</h2>
+        <span class="orn" aria-hidden="true"></span>
+      </div>
+      <p class="text">発足は1960年1月、呼びかけ人は長谷川淳・山崎俊雄・原正敏ら。会報『技術と教育』を創刊し、1968年に第1回全国大会を開いてから、毎年積み重ねてきました。2020年はコロナ禍で大会を開けませんでしたが、回次は続いています。</p>
+      <p class="sources">
+        ※ 発足と大会の始まりについては、松田洋介「教育機会拡大期における中学校技術教育の課題の変容」（『〈教育と社会〉研究』第33号）などによる。<br>
+        参考：<a href="https://hit-u.repo.nii.ac.jp/record/2057191/files/kyoiku0003300530.pdf">松田洋介「教育機会拡大期における中学校技術教育の課題の変容」</a>／<a href="https://eprints.lib.hokudai.ac.jp/repo/huscap/all/71111/040-0913-0373-36.pdf">阿知良洋平「批判的な技術学習論の到達点と課題」</a>
+      </p>
+
+      <div class="milestone-grid">
+        <figure class="photo">
+          <img src="images/koukai-2025.jpg" alt="講義室の教壇でマイクを持って話す木下龍 実行委員長" loading="lazy">
+          <figcaption>木下龍 実行委員長（2025年度公開研究会にて）</figcaption>
+        </figure>
+
+        <!-- ===== ごあいさつ枠（独立ブロック）=====
+             本文が届いたら、.greeting-body の中身（準備中の印と仮の文）を本文の <p> に差し替える -->
+        <section class="greeting" aria-labelledby="h-greeting">
+          <span class="g-en">MESSAGE</span>
+          <h3 id="h-greeting">実行委員長から</h3>
+          <div class="greeting-body">
+            <span class="tbd">準備中</span>
+            <p>木下龍 実行委員長の言葉を、後日掲載します。</p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 3. 記念講演 ===== -->
+  <section class="section" aria-labelledby="h-lecture">
+    <div class="container read">
+      <div class="section-head">
+        <span class="en">COMMEMORATIVE LECTURE</span>
+        <h2 id="h-lecture">記念講演</h2>
+        <span class="orn" aria-hidden="true"></span>
+      </div>
+      <article class="feature">
+        <p class="f-kind">第60回記念大会の企画｜座談会</p>
+        <h3>「技術教育における技能の教育的意義」</h3>
+        <p class="f-text">第60回の記念大会の企画として、この題名で座談会を予定しています。</p>
+        <p class="f-note"><span class="tbd">準備中</span>趣旨と登壇者は、決まり次第お知らせします。</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== 4. 大会の歩み（年表） ===== -->
+  <section class="section alt" aria-labelledby="h-history">
+    <div class="container read">
+      <div class="section-head">
+        <span class="en">HISTORY</span>
+        <h2 id="h-history">大会の歩み</h2>
+        <span class="orn" aria-hidden="true"></span>
+      </div>
+      <ol class="timeline">
+        <li class="no-round"><span class="year">1960年</span><span class="round" aria-hidden="true"></span><span class="what">研究会発足、会報『技術と教育』創刊</span></li>
+        <li class="no-round"><span class="year">1968年</span><span class="round" aria-hidden="true"></span><span class="what">第1回全国大会</span></li>
+        <li class="no-round"><span class="year">1972年</span><span class="round" aria-hidden="true"></span><span class="what">機関誌『技術教育研究』の発行を開始</span></li>
+        <li class="no-round"><span class="year">2020年</span><span class="round" aria-hidden="true"></span><span class="what">コロナ禍のため全国大会は中止</span></li>
+        <li><span class="year">2021年</span><span class="round">第54回</span><span class="what">オンライン</span></li>
+        <li><span class="year">2022年</span><span class="round">第55回</span><span class="what">オンライン</span></li>
+        <li><span class="year">2023年</span><span class="round">第56回</span><span class="what">京都</span></li>
+        <li><span class="year">2024年</span><span class="round">第57回</span><span class="what">鹿児島</span></li>
+        <li>
+          <span class="year">2025年</span><span class="round">第58回</span><span class="what">つくば</span>
+          <figure class="photo">
+            <img src="images/tsukuba-2025-whiteboard.jpg" alt="のこぎりの両手びきを図解した、ホワイトボードの掲示教材" loading="lazy">
+            <figcaption>第58回つくば大会 木工講座</figcaption>
+          </figure>
+        </li>
+        <li><span class="year">2026年</span><span class="round">第59回</span><span class="what">姫路</span></li>
+        <li class="current"><span class="year">2027年</span><span class="round">第60回</span><span class="what">幕張<span class="now">今回</span></span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===== 5. 会の刊行物 ===== -->
+  <section class="section" aria-labelledby="h-books">
+    <div class="container read">
+      <div class="section-head">
+        <span class="en">PUBLICATIONS</span>
+        <h2 id="h-books">会の刊行物</h2>
+        <span class="orn" aria-hidden="true"></span>
+      </div>
+      <div class="books">
+        <article class="book">
+          <h3>『中学校技術科指導講座』</h3>
+          <p class="meta">技術教育研究会 編、1961年</p>
+          <p class="desc">発足まもない時期に、研究会が編集した中学校技術科の指導書。</p>
+        </article>
+        <article class="book">
+          <h3>会報『技術と教育』と機関誌『技術教育研究』</h3>
+          <p class="meta">1960年創刊／1972年開始</p>
+          <p class="desc">実践と研究の成果を載せ続けてきました。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 6. 記念企画 ===== -->
+  <section class="section alt" aria-labelledby="h-projects">
+    <div class="container read">
+      <div class="section-head">
+        <span class="en">SPECIAL PROJECTS</span>
+        <h2 id="h-projects">記念企画</h2>
+        <span class="orn" aria-hidden="true"></span>
+      </div>
+      <p class="text">第60回を記念する企画を準備しています。決まり次第、このページでお知らせします。</p>
+    </div>
+  </section>
+
+  <!-- ===== 7. 参加のご案内 ===== -->
+  <section class="section" aria-labelledby="h-join">
+    <div class="container read">
+      <div class="section-head">
+        <span class="en">JOIN US</span>
+        <h2 id="h-join">参加のご案内</h2>
+        <span class="orn" aria-hidden="true"></span>
+      </div>
+      <p class="text">日程や参加申込については、大会トップページでご案内します。研究会について知りたい方は「技術教育研究会とは」もご覧ください。</p>
+      <ul class="links">
+        <li><a class="btn-outline" href="index.html">大会トップ（日程・申込）へ</a></li>
+        <li><a class="btn-outline" href="about.html">技術教育研究会とは</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== 8. 最終更新 ===== -->
+  <div class="updated">
+    <div class="container read">
+      <p>最終更新：2026年12月22日</p>
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <nav class="footer-nav" aria-label="サイト内のページ（フッター）">
+      <ul>
+        <li><a href="index.html">大会トップ</a></li>
+        <li><a href="60th.html" aria-current="page">第60回記念特集</a></li>
+        <li><a href="about.html">技術教育研究会とは</a></li>
+      </ul>
+    </nav>
+    <p class="f-name">技術教育研究会 第60回全国大会（幕張大会）</p>
+    <p>主催：技術教育研究会</p>
+    <p class="draft">※ このページは準備中のたたき台です。</p>
+  </div>
+</footer>
+
+</body>
+</html>
