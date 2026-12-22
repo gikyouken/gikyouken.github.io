@@ -144,6 +144,27 @@
     max-width: 44em; font-size: 13px; line-height: 1.9; color: var(--muted);
   }
 
+  /* ===== 写真（共通） ===== */
+  img { max-width: 100%; height: auto; }
+  .photo { margin: 0; }
+  .photo img {
+    display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover;
+    border-radius: var(--radius-m); box-shadow: var(--shadow);
+  }
+  .photo figcaption { margin-top: 10px; font-size: 13px; line-height: 1.6; color: var(--muted); letter-spacing: 0.04em; }
+  /* 導入の写真：本文幅より少し広げて見せる */
+  .intro-photo { margin: 56px 0 0; }
+  .intro-photo img { aspect-ratio: 16 / 9; border-radius: var(--radius-l); }
+  @media (min-width: 1000px) {
+    .intro-photo { margin-left: -80px; margin-right: -80px; }
+  }
+  /* 主な活動に添える2枚 */
+  .photo-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 40px; }
+  .photo-pair .photo img { aspect-ratio: 4 / 3; }
+  /* 初めて参加する方へ：見出しの下に1枚 */
+  .first-photo { margin: 0 0 40px; }
+  .first-photo img { aspect-ratio: 16 / 9; object-position: 50% 60%; }
+
   /* ===== 2. 大切にしていること ===== */
   .values { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
   .values li {
@@ -250,6 +271,10 @@
     .values .num { font-size: 34px; margin-bottom: 14px; }
     .purpose-wrap { margin-top: 48px; }
     .purpose { padding: 28px 22px; }
+    .intro-photo { margin-top: 40px; }
+    .intro-photo img { border-radius: var(--radius-m); }
+    .photo-pair { grid-template-columns: 1fr; gap: 16px; margin-top: 32px; }
+    .first-photo { margin-bottom: 28px; }
     .firsttime li { font-size: 15.5px; padding-left: 24px; }
     .firsttime li::before { left: 2px; top: 34px; }
     .links { flex-direction: column; }
@@ -292,6 +317,10 @@
       <p class="text">
         技術教育研究会は、技術教育の理論と実際を研究する研究会です。学校の教員、大学の研究者、学生など、技術・職業教育に関わる人々が集い、日々の実践と研究を持ち寄って学び合っています。年に一度の全国大会では、実践の報告、講座、見学会などを通して、技術教育のこれからをともに考えます。
       </p>
+      <figure class="photo intro-photo">
+        <img src="images/funabashi-exhibit1.jpg" alt="スイッチや電球、コードを板に取り付けた電気の教材モデル" width="1600" height="1066">
+        <figcaption>公開研究会 船橋</figcaption>
+      </figure>
       <p class="intro-note" id="note-statement">※ この一文は、第54回全国大会のテーマをもとにしています。なお、研究会のロゴには「すべての子ども・青年を持続的発展可能な社会の主人公に」という一文が掲げられています。</p>
     </div>
   </section>
@@ -358,6 +387,16 @@
         <div><dt>冬期研究会</dt><dd>教育政策や技術教育の課題をテーマに議論。</dd></div>
         <div><dt>会誌・会報</dt><dd>実践や研究の成果を共有する会誌と会報を発行。</dd></div>
       </dl>
+      <div class="photo-pair">
+        <figure class="photo">
+          <img src="images/funabashi-exhibit2.jpg" alt="発電と送電のしくみを示す教材の展示" loading="lazy" width="1600" height="1066">
+          <figcaption>公開研究会 船橋</figcaption>
+        </figure>
+        <figure class="photo">
+          <img src="images/hokkaido-tools.jpg" alt="作業台に並べた木材とやすり" loading="lazy" width="1600" height="1067">
+          <figcaption>北海道サークル</figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 
@@ -369,6 +408,10 @@
         <h2 id="h-first">初めて参加する方へ</h2>
         <span class="orn" aria-hidden="true"></span>
       </div>
+      <figure class="photo first-photo">
+        <img src="images/koukai-room.jpg" alt="教室で発表を聞く参加者の後ろ姿" loading="lazy" width="1600" height="1066">
+        <figcaption>公開研究会</figcaption>
+      </figure>
       <ul class="firsttime">
         <li>全国大会は、記念講演、実技・理論講座、分科会、地域の技術見学会などで構成される3日間です。</li>
         <li>発表者だけでなく、聴講のみの参加も歓迎です。実践報告を聞くところから始める方が多くいます。</li>
