@@ -249,6 +249,20 @@
   .book .meta { margin: 6px 0 14px; font-size: 14px; color: var(--muted); }
   .book p { margin: 0; color: #333c4a; }
   .book .desc { margin: 0; }
+  /* 表紙つきのカード：左に表紙、右に文字。2列グリッドの全幅を使う */
+  .book.with-cover {
+    grid-column: 1 / -1;
+    display: grid; grid-template-columns: 148px 1fr; gap: 0 28px; align-items: start;
+  }
+  .book .cover {
+    display: block; width: 100%; height: auto; aspect-ratio: 200 / 281;
+    object-fit: cover; object-position: center; /* 正方形画像の左右の余白を落として表紙の比率に揃える */
+    border: 1px solid var(--line); border-radius: 4px; background: #fff;
+  }
+  .book .subtitle { margin: 2px 0 0; font-size: 15px; font-weight: 700; color: var(--muted); letter-spacing: 0.04em; }
+  .book .b-link { margin: 14px 0 0; font-size: 14px; font-weight: 700; letter-spacing: 0.04em; }
+  .book .b-link a { text-decoration: none; }
+  .book .b-link a:hover, .book .b-link a:focus-visible { text-decoration: underline; text-underline-offset: 4px; }
 
   /* ===== 6. 記念企画（企画中の案） ===== */
   .plans { list-style: none; margin: 32px 0 0; padding: 0; counter-reset: plan; }
@@ -335,6 +349,8 @@
     .timeline .photo { grid-column: 1 / -1; max-width: none; }
     .timeline li.no-round .what { grid-row: 1; }
     .book { padding: 26px 22px; }
+    .book.with-cover { grid-template-columns: 96px 1fr; gap: 0 18px; }
+    .book.with-cover h3 { font-size: 17px; }
     .plans li { grid-template-columns: 36px 1fr; padding: 18px 18px; gap: 6px 12px; }
     .plans li::before { font-size: 20px; }
     .plans .tbd { grid-column: 2; justify-self: start; }
@@ -479,6 +495,58 @@
         <span class="orn" aria-hidden="true"></span>
       </div>
       <div class="books">
+        <!-- 書誌の根拠：受け渡しパッケージ 2026-12-23_books_handoff.md（出版社ページで確認済みとのこと） -->
+        <article class="book with-cover">
+          <img class="cover" src="images/book-jugyo.jpg" alt="『新 技術科の授業を創る』の表紙" width="200" height="281" loading="lazy">
+          <div class="b-body">
+            <h3>『新 技術科の授業を創る』</h3>
+            <p class="subtitle">子どもの学びが教師を育てる</p>
+            <p class="meta">技術教育研究会 編著、学文社、2020年、A5判・272ページ、定価3,520円（税込）</p>
+            <p class="desc">中学校技術科の授業をどう創るかを考える一冊。第Ⅰ部で技術科と技術科教師の魅力を描き、第Ⅱ部に5本の教育実践、第Ⅲ部に授業づくりの理論を収めています。技術科の教員を目指す方や、教職に就いて間もない方の手引書として編集されました。</p>
+            <p class="b-link"><a href="https://www.gakubunsha.com/book/b528217.html">出版社のページへ</a></p>
+          </div>
+        </article>
+        <article class="book with-cover">
+          <img class="cover" src="images/book-tsukuru.jpg" alt="『人はなぜ、つくることで育つのか』の表紙" width="200" height="281" loading="lazy">
+          <div class="b-body">
+            <h3>『人はなぜ、つくることで育つのか』</h3>
+            <p class="subtitle">AI時代に学びの本質を問う</p>
+            <p class="meta">技術教育研究会 編、風詠社、2026年、A5判・120ページ、定価1,650円（税込）</p>
+            <p class="desc">工業高校、建築、ロボコン、ものづくりの現場から、「つくる」ことで子どもが育つ姿を描いた実践の記録。AIの時代に、現実のものに触れて学ぶことの意味を問い直します。</p>
+            <p class="b-link"><a href="https://www.yodobashi.com/product/100000009004272283/">書店のページへ</a></p>
+          </div>
+        </article>
+        <!-- 書誌の根拠：受け渡しパッケージ 2026-12-23_books2_handoff.md（書店ページで確認済みとのこと） -->
+        <article class="book with-cover">
+          <img class="cover" src="images/book-shogaku.jpg" alt="『小学校ものづくり10の魅力』の表紙" width="200" height="281" loading="lazy">
+          <div class="b-body">
+            <h3>『小学校ものづくり10の魅力』</h3>
+            <p class="subtitle">ものづくりが子どもを変える</p>
+            <p class="meta">技術教育研究会 編、一藝社、2016年、A5判・77ページ、定価990円（税込）</p>
+            <p class="desc">図画工作科をはじめ、あらゆる教科・領域にあるものづくりの機会を通して、子どもが驚くほど成長していく実例を紹介します。子どもの力を引き出すポイントと工夫をまとめた、シリーズの小学校編です。</p>
+            <p class="b-link"><a href="https://www.yodobashi.com/product/100000009002568899/">書店のページへ</a></p>
+          </div>
+        </article>
+        <article class="book with-cover">
+          <img class="cover" src="images/book-chugaku.jpg" alt="『ものづくりの魅力』の表紙" width="200" height="281" loading="lazy">
+          <div class="b-body">
+            <h3>『ものづくりの魅力』</h3>
+            <p class="subtitle">中学生が育つ技術の学び</p>
+            <p class="meta">技術教育研究会 編、一藝社、2017年、A5判・77ページ、定価1,100円（税込）</p>
+            <p class="desc">中学校技術科の授業における4つのエピソードから、ものづくりの中で中学生が学び、成長していく姿を描きます。生徒の感想文やレポートなど、生の声をもとに構成した中学校編です。</p>
+            <p class="b-link"><a href="https://www.yodobashi.com/product/100000009002895645/">書店のページへ</a></p>
+          </div>
+        </article>
+        <article class="book with-cover">
+          <img class="cover" src="images/book-koko.jpg" alt="『高校生ものづくりの魅力』の表紙" width="200" height="281" loading="lazy">
+          <div class="b-body">
+            <h3>『高校生ものづくりの魅力』</h3>
+            <p class="subtitle">実感のある学びで社会とつながる</p>
+            <p class="meta">技術教育研究会 編、一藝社、2019年、A5判・78ページ、定価1,100円（税込）</p>
+            <p class="desc">専門高校や普通科の生徒が、ものづくりを通して自信と力を蓄え、未来へ踏み出していく姿を紹介します。高校選択や進路指導の参考にもなる、シリーズの高校生編です。</p>
+            <p class="b-link"><a href="https://www.yodobashi.com/product/100000009003137466/">書店のページへ</a></p>
+          </div>
+        </article>
         <article class="book">
           <h3>『中学校技術科指導講座』</h3>
           <p class="meta">技術教育研究会 編、1961年</p>
