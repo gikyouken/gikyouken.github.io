@@ -14,6 +14,10 @@
     --accent-dark: #0f3276;
     --accent-soft: #eef3fb;
     --accent-line: #d6e1f3;
+    /* 濃紺の「面」（フッターに絞って使う）と、その上の水色（index.html と共通） */
+    --navy: #0e2650;
+    --navy-deep: #0a1a33;
+    --sky: #9ec5f2;
     /* 地色・文字色 */
     --bg: #ffffff;
     --bg-alt: #f6f8fb;
@@ -103,9 +107,9 @@
     display: block; font-size: 12px; font-weight: 700; letter-spacing: 0.3em; color: var(--accent);
   }
   .section-head h2 {
-    margin: 6px 0 0; font-weight: 700;
-    font-size: clamp(24px, 3vw, 30px); line-height: 1.4; letter-spacing: 0.08em;
-    color: var(--ink);
+    margin: 6px 0 0; font-weight: 800;
+    font-size: clamp(27px, 3.5vw, 35px); line-height: 1.4; letter-spacing: 0.08em;
+    color: var(--navy);
   }
   .orn {
     display: block; width: 36px; height: 2px; margin: 18px 0 0;
@@ -230,11 +234,11 @@
 
   /* ===== フッター ===== */
   .site-footer {
-    background: var(--bg-alt); color: var(--muted);
-    border-top: 1px solid var(--line); padding: 56px 0; font-size: 14px; text-align: center;
+    background: var(--navy-deep); color: rgba(255, 255, 255, 0.78);
+    padding: 56px 0; font-size: 14px; text-align: center;
   }
   .site-footer .f-name {
-    font-size: 15px; font-weight: 700; letter-spacing: 0.06em; color: var(--ink); margin: 0 0 8px;
+    font-size: 15px; font-weight: 700; letter-spacing: 0.06em; color: #fff; margin: 0 0 8px;
   }
   .site-footer p { margin: 0 0 6px; }
   .site-footer .draft { font-size: 13px; margin-top: 18px; }
@@ -244,10 +248,11 @@
   }
   .footer-nav a {
     display: block; padding: 6px 14px; border-radius: 999px;
-    font-size: 14px; font-weight: 600; color: var(--muted); text-decoration: none;
+    font-size: 14px; font-weight: 600; color: rgba(255, 255, 255, 0.82); text-decoration: none;
   }
-  .footer-nav a:hover, .footer-nav a:focus-visible { color: var(--accent); }
-  .footer-nav a[aria-current="page"] { color: var(--accent); background: var(--accent-soft); }
+  .footer-nav a:hover, .footer-nav a:focus-visible { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+  .footer-nav a:focus-visible { outline-color: var(--sky); }
+  .footer-nav a[aria-current="page"] { color: #fff; background: rgba(255, 255, 255, 0.14); }
 
   /* ===== レスポンシブ ===== */
   @media (max-width: 860px) {
@@ -393,7 +398,7 @@
           <figcaption>公開研究会 船橋</figcaption>
         </figure>
         <figure class="photo">
-          <img src="images/hokkaido-tools.jpg" alt="作業台に並べた木材とやすり" loading="lazy" width="1600" height="1067">
+          <img src="images/hokkaido-microcon.jpg" alt="ICを載せた小さな基板と、それをつまもうとする指先" loading="lazy" width="1600" height="1067">
           <figcaption>北海道サークル</figcaption>
         </figure>
       </div>
