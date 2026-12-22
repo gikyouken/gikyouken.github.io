@@ -376,6 +376,47 @@
     .overview dd { padding: 0 0 14px; }
     .btn { display: block; text-align: center; padding: 16px 20px; }
   }
+
+  /* ===== ページ切り替えナビ（大会トップ／第60回記念特集／技術教育研究会とは）※60th.html・about.html と共通 ===== */
+  .page-nav { margin-right: auto; padding-left: 14px; border-left: 1px solid var(--line); }
+  .page-nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 2px; }
+  .page-nav a {
+    display: block; padding: 6px 12px; border-radius: 999px;
+    font-size: 13px; font-weight: 600; letter-spacing: 0.06em; white-space: nowrap;
+    color: var(--muted); text-decoration: none;
+    transition: color 0.2s ease, background 0.2s ease;
+  }
+  .page-nav a:hover, .page-nav a:focus-visible { color: var(--accent); }
+  /* 現在地：淡い青の地＋青文字 */
+  .page-nav a[aria-current="page"] { color: var(--accent); background: var(--accent-soft); }
+  .footer-nav ul {
+    list-style: none; margin: 0 0 24px; padding: 0;
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 8px;
+  }
+  .footer-nav a {
+    display: block; padding: 6px 14px; border-radius: 999px;
+    font-size: 14px; font-weight: 600; color: var(--muted); text-decoration: none;
+  }
+  .footer-nav a:hover, .footer-nav a:focus-visible { color: var(--accent); }
+  .footer-nav a[aria-current="page"] { color: var(--accent); background: var(--accent-soft); }
+  /* ページ切り替えが3項目になり1行に収まらないため、全幅で2段にする：
+     1段目＝サイト名＋ページ切り替え、2段目＝ページ内メニュー（ABOUT・PROGRAM等） */
+  .site-header .container {
+    flex-direction: row; flex-wrap: wrap; align-items: center;
+    gap: 0 12px; padding-top: 10px; min-height: 0;
+  }
+  .site-nav { flex-basis: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0 -14px; }
+  .site-nav ul { width: max-content; }
+  section[id] { scroll-margin-top: 112px; }
+  @media (max-width: 860px) {
+    .site-nav { margin: 0 -10px; }
+  }
+  @media (max-width: 640px) {
+    /* スマートフォン幅：ページ切り替えはサイト名の下の行へ */
+    .page-nav { flex-basis: 100%; padding-left: 0; border-left: none; margin: 4px -8px 0; }
+    .page-nav a { font-size: 12px; padding: 5px 9px; }
+    section[id] { scroll-margin-top: 150px; }
+  }
 </style>
 </head>
 <body>
@@ -388,6 +429,13 @@
 <header class="site-header">
   <div class="container">
     <a class="site-title" href="#top">技教研 第60回全国大会</a>
+    <nav class="page-nav" aria-label="サイト内のページ">
+      <ul>
+        <li><a href="index.html" aria-current="page">大会トップ</a></li>
+        <li><a href="60th.html">第60回記念特集</a></li>
+        <li><a href="about.html">技術教育研究会とは</a></li>
+      </ul>
+    </nav>
     <nav class="site-nav" aria-label="ページ内メニュー">
       <ul>
         <li><a href="#about">ABOUT</a></li>
@@ -589,6 +637,13 @@
 
 <footer class="site-footer">
   <div class="container">
+    <nav class="footer-nav" aria-label="サイト内のページ（フッター）">
+      <ul>
+        <li><a href="index.html" aria-current="page">大会トップ</a></li>
+        <li><a href="60th.html">第60回記念特集</a></li>
+        <li><a href="about.html">技術教育研究会とは</a></li>
+      </ul>
+    </nav>
     <p class="f-name">技術教育研究会 第60回全国大会（幕張大会）</p>
     <p>主催：技術教育研究会</p>
     <p class="draft">※ このページは準備中のたたき台です。</p>
