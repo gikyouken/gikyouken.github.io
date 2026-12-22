@@ -9,11 +9,11 @@
 <style>
   /* ===== 基本設定 ===== */
   :root {
-    /* 深い緑（土台） */
-    --green-900: #0b2418;
-    --green-800: #123524;
-    --green-700: #1c4a33;
-    --green-600: #2a5e43;
+    /* 深い青・紺（土台） */
+    --navy-900: #0a1a33;
+    --navy-800: #10254a;
+    --navy-700: #1a3a6b;
+    --navy-600: #2a4f8a;
     /* 金（アクセント） */
     --gold: #c9a55a;
     --gold-light: #e8d39a;
@@ -21,8 +21,8 @@
     /* 地色・文字色 */
     --ivory: #faf8f2;
     --ivory-deep: #f3efe3;
-    --ink: #1b211d;
-    --muted: #59625b;
+    --ink: #1a1f2b;
+    --muted: #565e6c;
     --line: #e3dccb;
     --maxw: 1080px;
     --serif: "Hiragino Mincho ProN", "Hiragino Mincho Pro", "Yu Mincho", "YuMincho", "BIZ UDPMincho", "Noto Serif JP", serif;
@@ -40,7 +40,7 @@
     font-size: 16px;
     -webkit-text-size-adjust: 100%;
   }
-  a { color: var(--green-700); }
+  a { color: var(--navy-700); }
   a:focus-visible, .btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
   .container { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 20px; }
 
@@ -67,7 +67,7 @@
   /* ===== ヘッダー・ナビ ===== */
   .site-header {
     position: sticky; top: 0; z-index: 10;
-    background: rgba(11, 36, 24, 0.96);
+    background: rgba(10, 26, 51, 0.96);
     border-bottom: 1px solid rgba(201, 165, 90, 0.5);
   }
   .site-header .container {
@@ -98,23 +98,23 @@
     display: flex; align-items: flex-end;
     color: #fff;
     overflow: hidden;
-    background: var(--green-900);
+    background: var(--navy-900);
   }
   /* 写真差し込み枠：.hero-media 内に <img> を入れると写真に置き換わる */
   .hero-media {
     position: absolute; inset: 0; z-index: 0;
-    /* 仮置き：写真が入るまでの色面（深緑＋金の光） */
+    /* 仮置き：写真が入るまでの色面（深い青＋金の光） */
     background:
       repeating-linear-gradient(135deg, rgba(232, 211, 154, 0.035) 0 1px, transparent 1px 18px),
       radial-gradient(ellipse at 82% 18%, rgba(201, 165, 90, 0.28) 0%, transparent 55%),
-      radial-gradient(ellipse at 10% 90%, rgba(42, 94, 67, 0.9) 0%, transparent 60%),
-      linear-gradient(160deg, var(--green-700) 0%, var(--green-800) 45%, var(--green-900) 100%);
+      radial-gradient(ellipse at 10% 90%, rgba(42, 79, 138, 0.9) 0%, transparent 60%),
+      linear-gradient(160deg, var(--navy-700) 0%, var(--navy-800) 45%, var(--navy-900) 100%);
   }
   .hero-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
   /* 文字の可読性を確保する陰影（写真差し込み後も有効） */
   .hero::after {
     content: ""; position: absolute; inset: 0; z-index: 1;
-    background: linear-gradient(to top, rgba(8, 26, 17, 0.9) 0%, rgba(8, 26, 17, 0.45) 55%, rgba(8, 26, 17, 0.15) 100%);
+    background: linear-gradient(to top, rgba(6, 17, 36, 0.9) 0%, rgba(6, 17, 36, 0.45) 55%, rgba(6, 17, 36, 0.15) 100%);
   }
   /* 金の二重額縁 */
   .hero-frame {
@@ -172,7 +172,7 @@
 
   /* ===== 要点の帯（日時・会場・参加費） ===== */
   .keyfacts {
-    background: var(--green-900); color: #fff;
+    background: var(--navy-900); color: #fff;
     border-top: 1px solid var(--gold); border-bottom: 1px solid var(--gold);
   }
   .keyfacts ul {
@@ -202,7 +202,7 @@
   .section-head h2 {
     margin: 8px 0 0; font-family: var(--serif); font-weight: 600;
     font-size: clamp(26px, 3.8vw, 36px); line-height: 1.4; letter-spacing: 0.12em;
-    color: var(--green-900);
+    color: var(--navy-900);
   }
   /* 見出し下の飾り罫（金の線＋菱形） */
   .orn {
@@ -228,7 +228,7 @@
     position: relative; margin: 0 0 32px; padding: 44px 40px;
     background:
       radial-gradient(ellipse at 100% 0%, rgba(201, 165, 90, 0.22) 0%, transparent 55%),
-      linear-gradient(150deg, var(--green-700), var(--green-900));
+      linear-gradient(150deg, var(--navy-700), var(--navy-900));
     color: #fff; text-align: center;
   }
   .feature::before {
@@ -261,7 +261,7 @@
   .day .d { font-size: 11px; letter-spacing: 0.32em; color: var(--gold-dark); font-weight: 700; margin: 0; }
   .day .date {
     font-family: var(--serif); font-size: 23px; font-weight: 600; letter-spacing: 0.04em;
-    color: var(--green-900); margin: 4px 0 16px;
+    color: var(--navy-900); margin: 4px 0 16px;
   }
   .day ul { list-style: none; margin: 0; padding: 0; }
   .day li { padding: 10px 0; border-top: 1px solid var(--line); }
@@ -274,7 +274,7 @@
     padding: 22px 26px;
   }
   .entry-item .k {
-    font-family: var(--serif); font-size: 16px; color: var(--green-900); font-weight: 600;
+    font-family: var(--serif); font-size: 16px; color: var(--navy-900); font-weight: 600;
     letter-spacing: 0.12em; margin: 0 0 8px;
   }
   .entry-action { text-align: center; }
@@ -282,7 +282,7 @@
     display: inline-block; text-decoration: none; font-weight: 700; font-size: 17px; letter-spacing: 0.1em;
     padding: 18px 56px; border-radius: 2px;
     background: linear-gradient(170deg, #e6cd8c, #c9a55a 45%, #a9843c);
-    color: var(--green-900);
+    color: var(--navy-900);
     box-shadow: 0 6px 18px rgba(138, 106, 42, 0.25);
   }
   .btn[aria-disabled="true"] {
@@ -297,7 +297,7 @@
     background: #fff; border: 1px solid var(--line);
   }
   .tour-box .when {
-    position: relative; background: var(--green-800); color: #fff; padding: 32px 26px;
+    position: relative; background: var(--navy-800); color: #fff; padding: 32px 26px;
     display: flex; flex-direction: column; justify-content: center; text-align: center;
   }
   .tour-box .when::before {
@@ -316,7 +316,7 @@
     display: grid; grid-template-columns: 9em 1fr; gap: 12px;
     padding: 10px 0; border-top: 1px solid var(--line);
   }
-  .tour-list dt { font-weight: 700; color: var(--green-900); }
+  .tour-list dt { font-weight: 700; color: var(--navy-900); }
   .tour-list dd { margin: 0; }
 
   /* ===== 開催概要 ===== */
@@ -328,13 +328,13 @@
   .overview div:first-child { border-top: none; }
   .overview dt {
     font-family: var(--serif); font-weight: 600; letter-spacing: 0.1em;
-    padding: 18px 20px; background: var(--ivory-deep); color: var(--green-900);
+    padding: 18px 20px; background: var(--ivory-deep); color: var(--navy-900);
   }
   .overview dd { margin: 0; padding: 18px 22px; }
 
   /* ===== フッター ===== */
   .site-footer {
-    background: var(--green-900); color: rgba(255, 255, 255, 0.85);
+    background: var(--navy-900); color: rgba(255, 255, 255, 0.85);
     border-top: 1px solid var(--gold); padding: 48px 0; font-size: 14px; text-align: center;
   }
   .site-footer .f-name {
