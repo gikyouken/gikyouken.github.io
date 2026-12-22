@@ -14,6 +14,10 @@
     --accent-dark: #0f3276;
     --accent-soft: #eef3fb;
     --accent-line: #d6e1f3;
+    /* 濃紺の「面」（フッターに絞って使う）と、その上の水色（index.html と共通） */
+    --navy: #0e2650;
+    --navy-deep: #0a1a33;
+    --sky: #9ec5f2;
     /* 地色・文字色 */
     --bg: #ffffff;
     --bg-alt: #f6f8fb;
@@ -103,9 +107,9 @@
     display: block; font-size: 12px; font-weight: 700; letter-spacing: 0.3em; color: var(--accent);
   }
   .section-head h2 {
-    margin: 6px 0 0; font-weight: 700;
-    font-size: clamp(24px, 3vw, 30px); line-height: 1.4; letter-spacing: 0.08em;
-    color: var(--ink);
+    margin: 6px 0 0; font-weight: 800;
+    font-size: clamp(27px, 3.5vw, 35px); line-height: 1.4; letter-spacing: 0.08em;
+    color: var(--navy);
   }
   .orn {
     display: block; width: 36px; height: 2px; margin: 18px 0 0;
@@ -246,6 +250,23 @@
   .book p { margin: 0; color: #333c4a; }
   .book .desc { margin: 0; }
 
+  /* ===== 6. 記念企画（企画中の案） ===== */
+  .plans { list-style: none; margin: 32px 0 0; padding: 0; counter-reset: plan; }
+  .plans li {
+    counter-increment: plan;
+    display: grid; grid-template-columns: 48px 1fr auto; gap: 0 16px; align-items: center;
+    padding: 22px 26px; margin-top: 12px;
+    background: #fff; border: 1px solid var(--line); border-radius: var(--radius-m); box-shadow: var(--shadow);
+  }
+  .plans li:first-child { margin-top: 0; }
+  .plans li::before {
+    content: counter(plan, decimal-leading-zero);
+    font-size: 26px; font-weight: 800; letter-spacing: 0; line-height: 1; color: var(--accent);
+    font-feature-settings: "tnum";
+  }
+  .plans .p-text { font-size: 17px; font-weight: 700; line-height: 1.7; letter-spacing: 0.04em; color: var(--ink); }
+  .plans-note { margin: 24px 0 0; font-size: 14px; color: var(--muted); }
+
   /* ===== 7. 参加のご案内 ===== */
   .links { list-style: none; margin: 32px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px; }
   .btn-outline {
@@ -265,11 +286,11 @@
 
   /* ===== フッター ===== */
   .site-footer {
-    background: var(--bg-alt); color: var(--muted);
-    border-top: 1px solid var(--line); padding: 56px 0; font-size: 14px; text-align: center;
+    background: var(--navy-deep); color: rgba(255, 255, 255, 0.78);
+    padding: 56px 0; font-size: 14px; text-align: center;
   }
   .site-footer .f-name {
-    font-size: 15px; font-weight: 700; letter-spacing: 0.06em; color: var(--ink); margin: 0 0 8px;
+    font-size: 15px; font-weight: 700; letter-spacing: 0.06em; color: #fff; margin: 0 0 8px;
   }
   .site-footer p { margin: 0 0 6px; }
   .site-footer .draft { font-size: 13px; margin-top: 18px; }
@@ -279,10 +300,11 @@
   }
   .footer-nav a {
     display: block; padding: 6px 14px; border-radius: 999px;
-    font-size: 14px; font-weight: 600; color: var(--muted); text-decoration: none;
+    font-size: 14px; font-weight: 600; color: rgba(255, 255, 255, 0.82); text-decoration: none;
   }
-  .footer-nav a:hover, .footer-nav a:focus-visible { color: var(--accent); }
-  .footer-nav a[aria-current="page"] { color: var(--accent); background: var(--accent-soft); }
+  .footer-nav a:hover, .footer-nav a:focus-visible { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+  .footer-nav a:focus-visible { outline-color: var(--sky); }
+  .footer-nav a[aria-current="page"] { color: #fff; background: rgba(255, 255, 255, 0.14); }
 
   /* ===== レスポンシブ ===== */
   @media (max-width: 860px) {
@@ -313,6 +335,10 @@
     .timeline .photo { grid-column: 1 / -1; max-width: none; }
     .timeline li.no-round .what { grid-row: 1; }
     .book { padding: 26px 22px; }
+    .plans li { grid-template-columns: 36px 1fr; padding: 18px 18px; gap: 6px 12px; }
+    .plans li::before { font-size: 20px; }
+    .plans .tbd { grid-column: 2; justify-self: start; }
+    .plans .p-text { font-size: 16px; }
     .links { flex-direction: column; }
     .btn-outline { display: block; text-align: center; padding: 14px 20px; }
     .updated { padding-bottom: 56px; }
@@ -475,7 +501,14 @@
         <h2 id="h-projects">記念企画</h2>
         <span class="orn" aria-hidden="true"></span>
       </div>
-      <p class="text">第60回を記念する企画を準備しています。決まり次第、このページでお知らせします。</p>
+      <!-- 根拠：第3回実行委員会 議事要旨（案）「第60回記念企画」。いずれも確定ではないため「企画中」を外さないこと -->
+      <p class="text">実行委員会では、第60回を「技教研大会の還暦」と捉え、記念企画を考えています。現在、次の案を企画中です。</p>
+      <ol class="plans">
+        <li><span class="p-text">過去の大会の写真や資料の展示と、記念小冊子の作成</span><span class="tbd">企画中</span></li>
+        <li><span class="p-text">手作りロボットによるロボコン（ヘボコン）</span><span class="tbd">企画中</span></li>
+        <li><span class="p-text">還暦にちなんで、参加者が赤いものを身につける</span><span class="tbd">企画中</span></li>
+      </ol>
+      <p class="plans-note">いずれも企画中の案です。決まり次第、このページでご案内します。</p>
     </div>
   </section>
 
