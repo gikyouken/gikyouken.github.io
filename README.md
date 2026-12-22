@@ -1,0 +1,1 @@
+# gikyouken.github.io
