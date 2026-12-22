@@ -218,6 +218,112 @@
     line-height: 1.8; letter-spacing: 0.04em;
   }
   .note-small { font-size: 14px; color: var(--muted); margin: 20px 0 0; }
+  img { max-width: 100%; height: auto; }
+
+  /* ===== 関連ページへの小さな文字リンク ===== */
+  .xlink { margin: 16px 0 0; font-size: 14px; font-weight: 600; letter-spacing: 0.04em; }
+  .xlink a { text-decoration: none; }
+  .xlink a:hover, .xlink a:focus-visible { text-decoration: underline; text-underline-offset: 4px; }
+  .xlink-program { margin: -6px 0 28px 4px; }
+
+  /* ===== 実行委員長メッセージ（写真の高さで枠の大きさが決まる） ===== */
+  .message-card {
+    display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr);
+    background: #fff; border: 1px solid var(--line); border-radius: var(--radius-l);
+    overflow: hidden; box-shadow: var(--shadow);
+  }
+  .message-photo { margin: 0; background: var(--accent-soft); }
+  .message-photo img { display: block; width: 100%; height: auto; }
+  .message-text {
+    position: relative; display: flex; flex-direction: column;
+    padding: 56px 56px 48px;
+    /* 本文が無くても間延びしないよう、淡い方眼の地を敷く（ヒーロー仮置きと同じ流儀） */
+    background:
+      radial-gradient(circle at 88% 12%, rgba(255, 255, 255, 0.95) 0%, transparent 46%),
+      repeating-linear-gradient(0deg, rgba(23, 71, 166, 0.045) 0 1px, transparent 1px 40px),
+      repeating-linear-gradient(90deg, rgba(23, 71, 166, 0.045) 0 1px, transparent 1px 40px),
+      linear-gradient(160deg, #ffffff 0%, #f3f7fd 100%);
+  }
+  .message-text .en { display: block; font-size: 12px; font-weight: 700; letter-spacing: 0.3em; color: var(--accent); }
+  .message-text h2 {
+    margin: 6px 0 0; font-weight: 700;
+    font-size: clamp(26px, 3.4vw, 34px); line-height: 1.4; letter-spacing: 0.08em; color: var(--ink);
+  }
+  /* 本文の差し込み枠（独立ブロック）：本文が届いたら中身を <p> に差し替える */
+  .message-body {
+    flex: 1; display: flex; flex-direction: column; justify-content: center;
+    margin: 36px 0; padding: 32px 0; border-top: 1px solid var(--accent-line); border-bottom: 1px solid var(--accent-line);
+  }
+  .message-body p { margin: 0; font-size: 17px; line-height: 2.05; color: #333c4a; }
+  .message-body p + p { margin-top: 1em; }
+  .message-body .tbd { align-self: flex-start; margin-bottom: 14px; }
+  .message-sign { margin: 0; text-align: right; line-height: 1.5; }
+  .message-sign .role { display: block; font-size: 13px; font-weight: 600; letter-spacing: 0.16em; color: var(--muted); }
+  .message-sign .name { display: block; margin-top: 4px; font-size: 22px; font-weight: 700; letter-spacing: 0.2em; color: var(--ink); }
+
+  /* ===== 大きなカード2枚（特集／研究会について） ===== */
+  .cards-section { padding: 0 0 112px; }
+  .message-section { padding-bottom: 72px; }
+  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .card {
+    position: relative; display: flex; flex-direction: column;
+    border: 1px solid var(--line); border-radius: var(--radius-l); overflow: hidden;
+    background: #fff; color: var(--ink); text-decoration: none;
+    box-shadow: var(--shadow);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 2px 4px rgba(16, 32, 64, 0.05), 0 16px 36px rgba(16, 32, 64, 0.09); }
+  .card:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  @media (prefers-reduced-motion: reduce) { .card, .card:hover { transition: none; transform: none; } }
+  .card .c-en { display: block; font-size: 11px; font-weight: 700; letter-spacing: 0.3em; color: var(--accent); }
+  .card h3 {
+    margin: 6px 0 0; font-size: clamp(21px, 2.4vw, 26px); font-weight: 700; line-height: 1.5; letter-spacing: 0.06em;
+  }
+  .card .c-link {
+    display: inline-flex; align-items: center; gap: 10px;
+    margin-top: auto; padding-top: 28px;
+    font-size: 15px; font-weight: 700; letter-spacing: 0.08em; color: var(--accent);
+  }
+  .card .c-link::after { content: "→"; transition: transform 0.25s ease; }
+  .card:hover .c-link::after { transform: translateX(4px); }
+  /* 特集カード：淡い青の地＋大きな「60」 */
+  .card-feature { background: var(--accent-soft); border-color: var(--accent-line); padding: 44px 44px 40px; }
+  .card-feature .c-num {
+    display: block; margin: 0 0 20px; line-height: 0.8; user-select: none;
+    font-size: clamp(110px, 13vw, 168px); font-weight: 800; letter-spacing: -0.03em; color: var(--accent-line);
+  }
+  @supports (-webkit-text-stroke: 1px black) {
+    .card-feature .c-num { color: transparent; -webkit-text-stroke: 2px var(--accent); }
+  }
+  .card-feature ul { list-style: none; margin: 22px 0 0; padding: 0; }
+  .card-feature li {
+    position: relative; padding: 10px 0 10px 20px; border-top: 1px solid var(--accent-line);
+    font-size: 15px; line-height: 1.7; color: #333c4a;
+  }
+  .card-feature li:last-child { border-bottom: 1px solid var(--accent-line); }
+  .card-feature li::before {
+    content: ""; position: absolute; left: 2px; top: 20px; width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
+  }
+  /* 研究会カード：写真＋本文 */
+  .card-photo { margin: 0; overflow: hidden; }
+  .card-photo img {
+    display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: 70% 45%;
+    transition: transform 0.6s ease;
+  }
+  .card:hover .card-photo img { transform: scale(1.03); }
+  @media (prefers-reduced-motion: reduce) { .card:hover .card-photo img { transform: none; } }
+  .card-body { flex: 1; display: flex; flex-direction: column; padding: 32px 40px 40px; }
+  .card-body p { margin: 14px 0 0; font-size: 16px; color: #333c4a; }
+
+  /* ===== 写真の帯（活動の様子） ===== */
+  .gallery-section { padding: 112px 0 0; }
+  .gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .gallery figure { margin: 0; }
+  .gallery img {
+    display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover;
+    border-radius: var(--radius-m); box-shadow: var(--shadow);
+  }
+  .gallery figcaption { margin-top: 10px; font-size: 13px; line-height: 1.6; color: var(--muted); letter-spacing: 0.04em; }
 
   /* ===== 記念講演（プログラム内の特別枠） ===== */
   .feature {
@@ -352,6 +458,11 @@
     section[id] { scroll-margin-top: 104px; }
     .days { grid-template-columns: 1fr; }
     .tour-box { grid-template-columns: 1fr; }
+    .message-card { grid-template-columns: 1fr; }
+    .message-photo img { aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 22%; }
+    .message-text { padding: 40px 32px 36px; }
+    .cards { grid-template-columns: 1fr; }
+    .gallery { grid-template-columns: 1fr 1fr; }
   }
   @media (max-width: 640px) {
     body { font-size: 15px; }
@@ -375,6 +486,18 @@
     .overview dt { padding: 14px 0 2px; font-size: 13px; }
     .overview dd { padding: 0 0 14px; }
     .btn { display: block; text-align: center; padding: 16px 20px; }
+    .message-section { padding-bottom: 48px; }
+    .message-card, .card { border-radius: var(--radius-m); }
+    .message-text { padding: 32px 22px 28px; }
+    .message-body { margin: 24px 0; padding: 24px 0; }
+    .message-body p { font-size: 16px; }
+    .cards-section { padding-bottom: 72px; }
+    .card-feature { padding: 32px 24px 30px; }
+    .card-feature .c-num { font-size: 96px; }
+    .card-body { padding: 26px 24px 30px; }
+    .gallery-section { padding-top: 72px; }
+    .gallery { gap: 12px; }
+    .gallery img { border-radius: 12px; }
   }
 
   /* ===== ページ切り替えナビ（大会トップ／第60回記念特集／技術教育研究会とは）※60th.html・about.html と共通 ===== */
@@ -499,6 +622,61 @@
     </div>
   </section>
 
+  <!-- ===== 実行委員長メッセージ ===== -->
+  <section class="section message-section" id="message" aria-labelledby="h-message">
+    <div class="container">
+      <div class="message-card">
+        <figure class="message-photo">
+          <img src="images/kinoshita.jpg" alt="マイクを持って話す木下龍 実行委員長" width="922" height="1281">
+        </figure>
+        <div class="message-text">
+          <span class="en">MESSAGE</span>
+          <h2 id="h-message">実行委員長から</h2>
+          <!-- ===== メッセージ本文の差し込み枠（独立ブロック）=====
+               本文が届いたら、.message-body の中身（準備中の印と仮の文）を本文の <p> に差し替える -->
+          <div class="message-body">
+            <span class="tbd">準備中</span>
+            <p>木下龍 実行委員長からのメッセージは、後日掲載します。</p>
+          </div>
+          <p class="message-sign">
+            <span class="role">実行委員長</span>
+            <span class="name">木下 龍</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 大きなカード2枚：第60回記念特集／技術教育研究会とは ===== -->
+  <section class="cards-section" aria-label="特集と研究会の紹介">
+    <div class="container">
+      <div class="cards">
+        <a class="card card-feature" href="60th.html">
+          <span class="c-num" aria-hidden="true">60</span>
+          <span class="c-en">SPECIAL FEATURE</span>
+          <h3>第60回記念特集</h3>
+          <ul>
+            <li>1968年の第1回大会から60回目</li>
+            <li>記念講演 座談会「技術教育における技能の教育的意義」</li>
+            <li>1960年の発足からの歩み</li>
+          </ul>
+          <span class="c-link">特集ページへ</span>
+        </a>
+        <a class="card card-about" href="about.html">
+          <figure class="card-photo">
+            <img src="images/tsukuba-saw.jpg" alt="卓上スライド丸のこで木材を切る様子" loading="lazy" width="1227" height="1321">
+          </figure>
+          <div class="card-body">
+            <span class="c-en">ABOUT US</span>
+            <h3>技術教育研究会とは</h3>
+            <p>聴講だけの参加も、会員でない方の参加も歓迎しています。</p>
+            <span class="c-link">研究会について</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
   <!-- ===== プログラム ===== -->
   <section class="section alt" id="program">
     <div class="container">
@@ -515,6 +693,7 @@
         <h3>「技術教育における技能の教育的意義」（予定）</h3>
         <p class="f-note">日時などの詳細：<span class="tbd">準備中</span></p>
       </article>
+      <p class="xlink xlink-program"><a href="60th.html">→ 第60回記念特集で、座談会について紹介しています</a></p>
 
       <div class="days">
         <article class="day">
@@ -559,6 +738,35 @@
     </div>
   </section>
 
+  <!-- ===== 写真の帯（活動の様子） ===== -->
+  <section class="gallery-section" aria-labelledby="h-gallery">
+    <div class="container">
+      <div class="section-head">
+        <span class="en">GALLERY</span>
+        <h2 id="h-gallery">活動の様子</h2>
+        <span class="orn" aria-hidden="true"></span>
+      </div>
+      <div class="gallery">
+        <figure>
+          <img src="images/tsukuba-hall.jpg" alt="横断幕の掲げられた第58回全国大会つくば大会の会場全体" loading="lazy" width="1600" height="1067">
+          <figcaption>第58回全国大会 つくば大会</figcaption>
+        </figure>
+        <figure>
+          <img src="images/kagoshima-hall.jpg" alt="第57回全国大会鹿児島大会の会場を後方から見た様子" loading="lazy" width="1600" height="1067">
+          <figcaption>第57回全国大会 鹿児島大会</figcaption>
+        </figure>
+        <figure>
+          <img src="images/funabashi-workroom.jpg" alt="工作室に並ぶ卓上の工作機械" loading="lazy" width="1600" height="1066">
+          <figcaption>公開研究会 船橋</figcaption>
+        </figure>
+        <figure>
+          <img src="images/hokkaido-classroom.jpg" alt="作業台の並ぶ技術室の全体" loading="lazy" width="1600" height="1067">
+          <figcaption>北海道サークル</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
   <!-- ===== 参加申込 ===== -->
   <section class="section" id="entry">
     <div class="container">
@@ -581,6 +789,7 @@
         <!-- 申込先が決まるまでリンク先なし（#）。決定後に href を差し替え、aria-disabled を外す -->
         <a class="btn" href="#" aria-disabled="true" role="link">参加申込（受付開始前）</a>
         <p class="btn-note">申込方法は準備中です。受付開始時にこのページでお知らせします。</p>
+        <p class="xlink"><a href="about.html">→ 初めての方は「技術教育研究会とは」もご覧ください</a></p>
       </div>
     </div>
   </section>
