@@ -156,19 +156,26 @@
     margin: 24px 0 0; font-size: 13px; line-height: 1.9; color: var(--muted);
   }
   .sources a { word-break: break-all; }
-  .milestone-grid {
-    margin-top: 56px;
-    display: grid; grid-template-columns: 1.1fr 1fr; gap: 28px; align-items: start;
+  /* 導入の下の全幅写真（最大1280px） */
+  .wide-photo { padding: 0 20px 112px; }
+  .wide-photo figure { margin: 0 auto; max-width: 1280px; }
+  .wide-photo img {
+    display: block; width: 100%; aspect-ratio: 21 / 9; object-fit: cover; object-position: 50% 42%;
+    border-radius: var(--radius-l); box-shadow: var(--shadow);
   }
+  .wide-photo figcaption {
+    max-width: var(--readw); margin: 12px auto 0; font-size: 13px; color: var(--muted); letter-spacing: 0.04em;
+  }
+  .intro { padding-bottom: 72px; }
   .photo { margin: 0; }
   .photo img {
     display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover;
     border-radius: var(--radius-m); box-shadow: var(--shadow);
   }
   .photo figcaption { margin-top: 10px; font-size: 13px; color: var(--muted); letter-spacing: 0.04em; }
-  /* ごあいさつ枠：本文が届いたら .greeting-body の中身を差し替える */
+  /* 実行委員長メッセージへの案内（本文はトップページに掲載） */
   .greeting {
-    position: relative; padding: 32px 32px 30px;
+    position: relative; margin-top: 56px; padding: 32px 32px 30px;
     background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--accent);
     border-radius: var(--radius-m); box-shadow: var(--shadow);
   }
@@ -179,7 +186,9 @@
     margin: 6px 0 16px; font-size: 20px; font-weight: 700; letter-spacing: 0.06em;
   }
   .greeting-body p { margin: 0; color: #333c4a; }
-  .greeting-body .tbd { margin-bottom: 10px; }
+  .greeting-body .g-link { margin-top: 12px; font-weight: 700; letter-spacing: 0.04em; }
+  .greeting-body .g-link a { text-decoration: none; }
+  .greeting-body .g-link a:hover, .greeting-body .g-link a:focus-visible { text-decoration: underline; text-underline-offset: 4px; }
 
   /* ===== 3. 記念講演 ===== */
   .feature {
@@ -277,8 +286,8 @@
 
   /* ===== レスポンシブ ===== */
   @media (max-width: 860px) {
-    .milestone-grid { grid-template-columns: 1fr; }
     .books { grid-template-columns: 1fr; }
+    .wide-photo img { aspect-ratio: 3 / 2; }
   }
   @media (max-width: 640px) {
     body { font-size: 15px; }
@@ -292,8 +301,11 @@
     .big-numeral .num { font-size: 112px; }
     .intro h1 { margin-top: 28px; }
     .text { font-size: 16px; line-height: 2; }
-    .milestone-grid { margin-top: 40px; }
-    .greeting { padding: 26px 22px; }
+    .intro { padding-bottom: 48px; }
+    .wide-photo { padding: 0 12px 72px; }
+    .wide-photo img { border-radius: var(--radius-m); }
+    .wide-photo figcaption { padding: 0 8px; }
+    .greeting { margin-top: 40px; padding: 26px 22px; }
     .feature { padding: 32px 24px; border-radius: var(--radius-m); }
     .timeline > li { grid-template-columns: 72px 1fr; padding: 14px 8px; }
     .timeline .round { grid-column: 2; }
@@ -345,6 +357,14 @@
     </div>
   </section>
 
+  <!-- ===== 導入の下の全幅写真 ===== -->
+  <div class="wide-photo">
+    <figure>
+      <img src="images/tsukuba-hall.jpg" alt="横断幕の掲げられた第58回全国大会つくば大会の会場全体" width="1600" height="1067">
+      <figcaption>第58回全国大会 つくば大会</figcaption>
+    </figure>
+  </div>
+
   <!-- ===== 2. 60回という節目 ===== -->
   <section class="section alt" aria-labelledby="h-milestone">
     <div class="container read">
@@ -359,23 +379,15 @@
         参考：<a href="https://hit-u.repo.nii.ac.jp/record/2057191/files/kyoiku0003300530.pdf">松田洋介「教育機会拡大期における中学校技術教育の課題の変容」</a>／<a href="https://eprints.lib.hokudai.ac.jp/repo/huscap/all/71111/040-0913-0373-36.pdf">阿知良洋平「批判的な技術学習論の到達点と課題」</a>
       </p>
 
-      <div class="milestone-grid">
-        <figure class="photo">
-          <img src="images/koukai-2025.jpg" alt="講義室の教壇でマイクを持って話す木下龍 実行委員長" loading="lazy">
-          <figcaption>木下龍 実行委員長（2025年度公開研究会にて）</figcaption>
-        </figure>
-
-        <!-- ===== ごあいさつ枠（独立ブロック）=====
-             本文が届いたら、.greeting-body の中身（準備中の印と仮の文）を本文の <p> に差し替える -->
-        <section class="greeting" aria-labelledby="h-greeting">
-          <span class="g-en">MESSAGE</span>
-          <h3 id="h-greeting">実行委員長から</h3>
-          <div class="greeting-body">
-            <span class="tbd">準備中</span>
-            <p>木下龍 実行委員長の言葉を、後日掲載します。</p>
-          </div>
-        </section>
-      </div>
+      <!-- ===== 実行委員長メッセージへの案内（本文はトップページの #message に掲載） ===== -->
+      <section class="greeting" aria-labelledby="h-greeting">
+        <span class="g-en">MESSAGE</span>
+        <h3 id="h-greeting">実行委員長から</h3>
+        <div class="greeting-body">
+          <p>実行委員長からのメッセージは、トップページに掲載します。</p>
+          <p class="g-link"><a href="index.html#message">→ トップページの実行委員長メッセージへ</a></p>
+        </div>
+      </section>
     </div>
   </section>
 
@@ -412,11 +424,17 @@
         <li><span class="year">2021年</span><span class="round">第54回</span><span class="what">オンライン</span></li>
         <li><span class="year">2022年</span><span class="round">第55回</span><span class="what">オンライン</span></li>
         <li><span class="year">2023年</span><span class="round">第56回</span><span class="what">京都</span></li>
-        <li><span class="year">2024年</span><span class="round">第57回</span><span class="what">鹿児島</span></li>
+        <li>
+          <span class="year">2024年</span><span class="round">第57回</span><span class="what">鹿児島</span>
+          <figure class="photo">
+            <img src="images/kagoshima-banner.jpg" alt="横断幕の掲げられた第57回全国大会鹿児島大会の会場" loading="lazy" width="1600" height="1067">
+            <figcaption>第57回鹿児島大会</figcaption>
+          </figure>
+        </li>
         <li>
           <span class="year">2025年</span><span class="round">第58回</span><span class="what">つくば</span>
           <figure class="photo">
-            <img src="images/tsukuba-2025-whiteboard.jpg" alt="のこぎりの両手びきを図解した、ホワイトボードの掲示教材" loading="lazy">
+            <img src="images/tsukuba-whiteboard.jpg" alt="のこぎりの両手びきを図解した、ホワイトボードの掲示教材" loading="lazy">
             <figcaption>第58回つくば大会 木工講座</figcaption>
           </figure>
         </li>
